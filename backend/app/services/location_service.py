@@ -3,6 +3,7 @@ from datetime import datetime
 from typing import Optional
 from app.models.location import LocationInfo, AdministrativeInfo, WeatherInfo, ElevationInfo, AirQualityInfo
 from app.services.kakao_service import KakaoService
+from app.services.nominatim_service import NominatimService
 from app.services.weather_service import WeatherService
 from app.services.elevation_service import ElevationService
 
@@ -12,6 +13,7 @@ class LocationService:
     
     def __init__(self):
         self.kakao_service = KakaoService()
+        self.nominatim_service = NominatimService()
         self.weather_service = WeatherService()
         self.elevation_service = ElevationService()
     
@@ -20,7 +22,7 @@ class LocationService:
         try:
             # 모든 API 호출을 병렬로 실행
             tasks = [
-                self.kakao_service.get_administrative_info(latitude, longitude),
+                self.nominatim_service.get_administrative_info(latitude, longitude),
                 self.weather_service.get_weather_info(latitude, longitude),
                 self.elevation_service.get_elevation_info(latitude, longitude),
                 self.weather_service.get_air_quality_info(latitude, longitude)
@@ -30,7 +32,14 @@ class LocationService:
             results = await asyncio.gather(*tasks, return_exceptions=True)
             
             # 결과 처리
-            administrative = results[0] if not isinstance(results[0], Exception) else AdministrativeInfo()
+            # Nominatim 실패 시 Kakao로 폴백
+            if isinstance(results[0], Exception):
+                try:
+                    administrative = await self.kakao_service.get_administrative_info(latitude, longitude)
+                except Exception:
+                    administrative = AdministrativeInfo()
+            else:
+                administrative = results[0]
             weather = results[1] if not isinstance(results[1], Exception) else WeatherInfo()
             elevation = results[2] if not isinstance(results[2], Exception) else ElevationInfo()
             air_quality = results[3] if not isinstance(results[3], Exception) else AirQualityInfo()
@@ -57,3 +66,4 @@ class LocationService:
                 air_quality=AirQualityInfo(),
                 timestamp=datetime.now().isoformat()
             )
+

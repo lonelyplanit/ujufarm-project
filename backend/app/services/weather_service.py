@@ -91,3 +91,4 @@ class WeatherService:
         except Exception as e:
             print(f"OpenWeather Air Quality API 에러: {e}")
             return AirQualityInfo()
+

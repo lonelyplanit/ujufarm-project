@@ -45,3 +45,4 @@ class ElevationService:
         except Exception as e:
             print(f"Google Elevation API 에러: {e}")
             return ElevationInfo()
+

@@ -1,34 +1,34 @@
 export interface AdministrativeInfo {
-  address?: string;
-  city?: string;
-  district?: string;
-  region?: string;
-  country?: string;
+  address?: string | null;
+  city?: string | null;
+  district?: string | null;
+  region?: string | null;
+  country?: string | null;
 }
 
 export interface WeatherInfo {
-  temperature?: number;
-  humidity?: number;
-  pressure?: number;
-  wind_speed?: number;
-  wind_direction?: number;
-  description?: string;
-  icon?: string;
+  temperature?: number | null;
+  humidity?: number | null;
+  pressure?: number | null;
+  wind_speed?: number | null;
+  wind_direction?: number | null;
+  description?: string | null;
+  icon?: string | null;
 }
 
 export interface ElevationInfo {
-  elevation?: number;
-  resolution?: number;
+  elevation?: number | null;
+  resolution?: number | null;
 }
 
 export interface AirQualityInfo {
-  aqi?: number;
-  pm2_5?: number;
-  pm10?: number;
-  o3?: number;
-  no2?: number;
-  so2?: number;
-  co?: number;
+  aqi?: number | null;
+  pm2_5?: number | null;
+  pm10?: number | null;
+  o3?: number | null;
+  no2?: number | null;
+  so2?: number | null;
+  co?: number | null;
 }
 
 export interface LocationInfo {
@@ -38,10 +38,7 @@ export interface LocationInfo {
   weather: WeatherInfo;
   elevation: ElevationInfo;
   air_quality: AirQualityInfo;
-  timestamp?: string;
+  timestamp?: string | null;
 }
 
-export interface LocationRequest {
-  latitude: number;
-  longitude: number;
-}
+

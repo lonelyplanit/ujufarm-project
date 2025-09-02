@@ -122,3 +122,4 @@ const LocationDetailPanel: React.FC<LocationDetailPanelProps> = ({
 };
 
 export default LocationDetailPanel;
+

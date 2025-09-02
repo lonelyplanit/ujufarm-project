@@ -57,3 +57,4 @@ async def get_location_info_get(
 async def health_check():
     """헬스 체크 엔드포인트"""
     return {"status": "healthy", "service": "smartfarm-location-api"}
+
